@@ -48,14 +48,14 @@ the main checkout's database.
 - **Do not log environment variables or full argument lists.** The shim sends
   the daemon only the classified subcommand name.
 - **Keep files under about 800 lines.** Split by responsibility.
-- Every dependency at its latest stable version past the dependency cooldown,
-  added with `cargo add`. `Cargo.lock` is committed and CI uses `--locked`.
+- Every dependency at the latest stable version that passes the age check
+  (`CONTRIBUTING.md`, "Dependency age"), added with `cargo add`. `Cargo.lock`
+  is committed and CI uses `--locked`.
 
 ## Building and testing
 
 Do not set `CARGO_TARGET_DIR` or any other variable that chooses a build
-location: the build directory is the developer's own Cargo configuration, and
-only final binaries land in `./target`.
+location: where build files go is the developer's own Cargo configuration.
 
 Iterate on one crate with `cargo nextest run -p <crate>`. Run the full gate once
 before each commit:
