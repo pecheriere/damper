@@ -38,6 +38,10 @@ less than 7 days before the pull request. A newer release that fixes an advisory
 [`.github/crate-age-allow.toml`](.github/crate-age-allow.toml), one per crate
 version, each with a reason. Remove the entry when the crate is updated.
 
+The maintainer also approved `pin-project-lite` 0.2.19 for its upstream soundness
+fix after all older compatible releases were yanked. The checker accepts that
+report for this version only.
+
 ## Licensing
 
 Contributions are licensed under [MIT](LICENSE-MIT) or
