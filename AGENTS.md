@@ -30,8 +30,7 @@ a bead, which links to it.
 - `bd prime` loads the workflow; `bd ready` lists work with no blockers.
 - Create a bead before starting work, claim it (`bd update <id> --claim`) and
   close it when the change merges.
-- No markdown TODO lists or memory files: use beads, and `bd remember` for
-  durable project knowledge.
+- No markdown TODO lists: tasks are beads.
 
 The database runs as a local Dolt server that `bd` starts on demand. Its data
 lives in `.beads/` in the main checkout and is never committed: worktrees use
@@ -39,24 +38,24 @@ the main checkout's database.
 
 ## Ground rules
 
-- **Do it right the first time.** No shortcuts, no `TODO` comments: do the work
-  now or track it as a bead. No dead code.
+- **Do the work properly.** No `TODO` comments: do the work now or track it as
+  a bead. Delete unused code.
 - **No unsafe.** `unsafe_code = "forbid"` in every crate. Syscalls go through a
   safe wrapper or a system tool. If none exists, stop and ask.
 - **No silenced lints.** No `#[allow(...)]` or `#[expect(...)]` without a
-  `reason`. Clippy `all` and `pedantic` are denied, as are `dbg_macro`,
-  `print_stdout`, `print_stderr`, `todo`, `unimplemented`, `unwrap_used` and
-  `expect_used`. Binaries that print use `std::io::Write` on a locked handle.
-- **Never log environment variables or full argument lists.** The shim sends the
-  daemon only the classified subcommand name.
+  `reason`. The lint levels live in `[workspace.lints]` in the root
+  `Cargo.toml`. Binaries that print use `std::io::Write` on a locked handle.
+- **Do not log environment variables or full argument lists.** The shim sends
+  the daemon only the classified subcommand name.
 - **Keep files under about 800 lines.** Split by responsibility.
-- Every dependency at its latest stable version, added with `cargo add`.
-  `Cargo.lock` is committed and CI uses `--locked`.
+- Every dependency at its latest stable version past the dependency cooldown,
+  added with `cargo add`. `Cargo.lock` is committed and CI uses `--locked`.
 
 ## Building and testing
 
-Never set `CARGO_TARGET_DIR` or any `CARGO_*` variable: the global `build-dir`
-puts build files on a separate disk, and only final binaries land in `./target`.
+Do not set `CARGO_TARGET_DIR` or any other variable that chooses a build
+location: the build directory is the developer's own Cargo configuration, and
+only final binaries land in `./target`.
 
 Iterate on one crate with `cargo nextest run -p <crate>`. Run the full gate once
 before each commit:
